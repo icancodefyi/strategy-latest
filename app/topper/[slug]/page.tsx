@@ -54,39 +54,7 @@ async function getTopper(slug: string): Promise<TopperData | null> {
   }
 }
 
-function ScoreCard({ title, score, className = "" }: { title: string; score: number; className?: string }) {
-  return (
-    <div className={`bg-white rounded-lg border p-4 text-center ${className}`}>
-      <h3 className="text-lg font-semibold text-gray-700 mb-2">{title}</h3>
-      <p className="text-2xl font-bold text-blue-600">{score}</p>
-    </div>
-  );
-}
-
-function LinksSection({ title, links }: { title: string; links?: string[] }) {
-  if (!links || links.length === 0) return null;
-
-  return (
-    <div className="mb-6">
-      <h3 className="text-xl font-semibold text-gray-800 mb-3">{title}</h3>
-      <div className="space-y-2">
-        {links.map((link, index) => (
-          <a
-            key={index}
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block p-3 bg-gray-50 border rounded-lg hover:bg-gray-100 transition-colors duration-200"
-          >
-            <span className="text-blue-600 hover:text-blue-800">
-              📄 {title} - Link {index + 1}
-            </span>
-          </a>
-        ))}
-      </div>
-    </div>
-  );
-}
+// Removed unused components ScoreCard and LinksSection
 
 export default async function TopperPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -100,7 +68,6 @@ export default async function TopperPage({ params }: { params: Promise<{ slug: s
                        topper.ProfileImage || '/default-avatar.svg';
   const totalWrittenMarks = topper.gs1marks + topper.gs2marks + topper.gs3marks + topper.gs4marks + 
                            topper.essayMarks + topper.optional1Marks + topper.optional2Marks;
-  const grandTotal = totalWrittenMarks + topper.interviewMarks;
 
   const marks = [
     { name: "Essay Marks", value: topper.essayMarks, max: 250 },
@@ -187,7 +154,7 @@ export default async function TopperPage({ params }: { params: Promise<{ slug: s
         {/* Strategy Description */}
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8">
           <h2 className="text-2xl font-bold text-gray-800 mb-4">
-            {topper.firstname} {topper.lastname}'s UPSC Triumph: AIR 1 Strategy Revealed!
+            {topper.firstname} {topper.lastname}&apos;s UPSC Triumph: AIR 1 Strategy Revealed!
           </h2>
           <div className="prose max-w-none text-gray-700 leading-relaxed">
             <p className="mb-4">
@@ -196,11 +163,11 @@ export default async function TopperPage({ params }: { params: Promise<{ slug: s
             </p>
             <p className="mb-4">
               <strong>Educational Background:</strong><br/>
-              While specifics are still emerging, Dubey's educational foundation laid the groundwork for his success in one of the most challenging examinations in the country.
+              While specifics are still emerging, Dubey&apos;s educational foundation laid the groundwork for his success in one of the most challenging examinations in the country.
             </p>
             <p className="mb-4">
               <strong>UPSC Journey and Preparation Strategy:</strong><br/>
-              Details about Shakti's previous attempts and scores are not yet available, but his ultimate success demonstrates years of dedication and strategic planning.
+              Details about Shakti&apos;s previous attempts and scores are not yet available, but his ultimate success demonstrates years of dedication and strategic planning.
             </p>
             <p className="mb-4">
               <strong>Study Approach:</strong> Details of whether he opted for self-study or coaching are currently unavailable.<br/>

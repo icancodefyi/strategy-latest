@@ -1,6 +1,4 @@
 import TopperCard from '@/components/TopperCard';
-import Pagination from '@/components/Pagination';
-import { Suspense } from 'react';
 
 interface SearchParams {
   search?: string;
@@ -55,56 +53,7 @@ async function getToppers({ search, page = '1', limit = '20' }: SearchParams) {
   }
 }
 
-function SearchBox({ initialValue }: { initialValue?: string }) {
-  return (
-    <div className="w-full border-b border-gray-300 flex pb-4 mb-4">
-      <div className="flex items-center gap-2 w-3/5">
-        <p className="text-2xl text-gray-600">🔍</p>
-        <form method="GET" className="w-full">
-          <input
-            type="text"
-            name="search"
-            placeholder="Search toppers..."
-            defaultValue={initialValue}
-            className="w-full text-2xl p-2 bg-gray-50 border-none focus:outline-none"
-          />
-        </form>
-      </div>
-      <div className="flex items-center justify-end gap-2 w-2/5 text-xl">
-        <p className="text-gray-600">Filter:</p>
-        <select className="text-base shadow-md border-none p-2 rounded">
-          <option>All Years</option>
-          <option>2023</option>
-          <option>2022</option>
-          <option>2021</option>
-        </select>
-      </div>
-    </div>
-  );
-}
-
-function LoadingSkeleton() {
-  return (
-    <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-4">
-      {[...Array(6)].map((_, i) => (
-        <div key={i} className="shadow-lg bg-white animate-pulse">
-          <div className="flex">
-            <div className="w-2/5 h-64 bg-gray-200"></div>
-            <div className="w-3/5 p-4">
-              <div className="h-4 bg-gray-200 rounded w-3/4 mb-4"></div>
-              <div className="space-y-2">
-                {[...Array(8)].map((_, j) => (
-                  <div key={j} className="h-3 bg-gray-200 rounded"></div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="h-12 bg-gray-200 m-2 rounded"></div>
-        </div>
-      ))}
-    </div>
-  );
-}
+// Removed unused components
 
 export default async function AllToppersPage({
   searchParams
@@ -116,7 +65,7 @@ export default async function AllToppersPage({
   const page = params.page || '1';
   const limit = params.limit || '20';
 
-  const { toppers, totalCount, currentPage, totalPages } = await getToppers({ search, page, limit });
+  const { toppers, currentPage, totalPages } = await getToppers({ search, page, limit });
 
   return (
     <div className="min-h-screen bg-gray-50 py-6">
@@ -142,7 +91,7 @@ export default async function AllToppersPage({
 
         {search && (
           <div className="mb-6">
-            <p className="text-gray-600 text-lg">Showing results for "{search}"</p>
+            <p className="text-gray-600 text-lg">Showing results for &ldquo;{search}&rdquo;</p>
           </div>
         )}
 

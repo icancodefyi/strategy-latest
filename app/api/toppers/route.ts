@@ -15,7 +15,8 @@ export async function GET(request: NextRequest) {
 
     const skip = (page - 1) * limit;
 
-    let pipeline: any[] = [
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const pipeline: any[] = [
       { $sort: { year: -1, rank: 1 } },
       { $skip: skip },
       { $limit: limit },
@@ -59,6 +60,7 @@ export async function GET(request: NextRequest) {
     // If fields are specified, project only those fields
     if (fields) {
       const fieldArray = fields.split(',');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const projection = fieldArray.reduce((acc: any, field: string) => {
         acc[field] = 1;
         return acc;

@@ -127,7 +127,7 @@ export default async function AllToppersPage({
           </p>
           {search && (
             <p className="text-blue-600 mt-2">
-              Search results for: <span className="font-semibold">"{search}"</span>
+              Search results for: <span className="font-semibold">&ldquo;{search}&rdquo;</span>
             </p>
           )}
         </div>

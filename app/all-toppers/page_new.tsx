@@ -1,6 +1,4 @@
 import TopperCard from '@/components/TopperCard';
-import Pagination from '@/components/Pagination';
-import { Suspense } from 'react';
 
 interface SearchParams {
   search?: string;
@@ -83,28 +81,7 @@ function SearchBox({ initialValue }: { initialValue?: string }) {
   );
 }
 
-function LoadingSkeleton() {
-  return (
-    <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-4">
-      {[...Array(6)].map((_, i) => (
-        <div key={i} className="shadow-lg bg-white animate-pulse">
-          <div className="flex">
-            <div className="w-2/5 h-64 bg-gray-200"></div>
-            <div className="w-3/5 p-4">
-              <div className="h-4 bg-gray-200 rounded w-3/4 mb-4"></div>
-              <div className="space-y-2">
-                {[...Array(8)].map((_, j) => (
-                  <div key={j} className="h-3 bg-gray-200 rounded"></div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="h-12 bg-gray-200 m-2 rounded"></div>
-        </div>
-      ))}
-    </div>
-  );
-}
+// Removed unused LoadingSkeleton component
 
 export default async function AllToppersPage({ 
   searchParams 
@@ -130,9 +107,9 @@ export default async function AllToppersPage({
         </div>
 
         {/* Search and Filter */}
-        <Suspense fallback={<div>Loading search...</div>}>
+        <div>
           <SearchBox initialValue={search} />
-        </Suspense>
+        </div>
 
         {/* Results count and pagination info */}
         <div className="flex justify-center items-center gap-4 py-4">
@@ -146,7 +123,7 @@ export default async function AllToppersPage({
         </div>
 
         {search && (
-          <p className="mb-4 text-gray-600">Showing results for "{search}"</p>
+          <p className="mb-4 text-gray-600">Showing results for &ldquo;{search}&rdquo;</p>
         )}
 
         {/* Toppers Grid */}
@@ -166,13 +143,13 @@ export default async function AllToppersPage({
           </div>
         ) : (
           <>
-            <Suspense fallback={<LoadingSkeleton />}>
+            <div>
               <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-4">
                 {toppers.map((topper: TopperData) => (
                   <TopperCard key={topper._id} topper={topper} />
                 ))}
               </div>
-            </Suspense>
+            </div>
 
             {/* Pagination */}
             <div className="flex justify-center items-center gap-2 border-t border-gray-300 mt-4 pt-4 mb-8">

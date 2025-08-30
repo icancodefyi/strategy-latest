@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+
 interface TopperImageProps {
   src: string;
   alt: string;
@@ -8,10 +10,12 @@ interface TopperImageProps {
 
 export default function TopperImage({ src, alt, className = '' }: TopperImageProps) {
   return (
-    <img
+    <Image
       src={src}
       alt={alt}
       className={className}
+      width={200}
+      height={200}
       onError={(e) => {
         const target = e.target as HTMLImageElement;
         target.src = '/default-avatar.svg';

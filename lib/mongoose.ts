@@ -6,10 +6,17 @@ if (!MONGODB_URI) {
   throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
 }
 
-let cached = (global as any).mongoose;
+interface MongooseCache {
+  conn: typeof mongoose | null;
+  promise: Promise<typeof mongoose> | null;
+}
 
-if (!cached) {
-  cached = (global as any).mongoose = { conn: null, promise: null };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const cached: MongooseCache = (global as any).mongoose || { conn: null, promise: null };
+
+if (!cached.conn && !cached.promise) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  (global as any).mongoose = cached;
 }
 
 async function dbConnect() {
